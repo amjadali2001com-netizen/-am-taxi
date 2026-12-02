@@ -26,14 +26,11 @@ jobs:
           channel: 'stable'
           cache: true
 
-      - name: Generate Android Project Structure
-        run: flutter create . --org com.shamtaxi.app
-
-      - name: Install Dependencies
+      - name: Get Dependencies
         run: flutter pub get
 
       - name: Build APK Release
-        run: flutter build apk --release
+        run: flutter build apk --release --no-pub
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
